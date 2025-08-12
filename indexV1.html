@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cenouritos Tarefas - Sala do Futuro</title>
+    <meta name="description" content="Automatize suas tarefas acadêmicas de forma rápida e eficiente">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#121212',
+                        secondary: '#1e1e1e',
+                        accent: '#6a5acd',
+                        accent2: '#7e6bff',
+                        darkpurple: '#3d3a62',
+                        text: '#e0e0e0',
+                        text2: '#a0a0a0'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Roboto Mono', 'monospace']
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                        'gradient-x': 'gradient-x 15s ease infinite'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        },
+                        'gradient-x': {
+                            '0%, 100%': {
+                                'background-position': '0% 50%'
+                            },
+                            '50%': {
+                                'background-position': '100% 50%'
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/css">
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap');
+        
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #6a5acd;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7e6bff;
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 10px rgba(106, 90, 205, 0.7);
+        }
+        
+        .neon-border {
+            position: relative;
+        }
+        .neon-border::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 2px;
+            background: linear-gradient(135deg, #6a5acd, #3d3a62, #6a5acd);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            animation: gradient-x 8s ease infinite;
+        }
+        
+        .parallax-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            will-change: transform;
+        }
+        
+        .particle {
+            position: absolute;
+            background: linear-gradient(135deg, #6a5acd, #7e6bff);
+            border-radius: 50%;
+            filter: blur(1px);
+            opacity: 0.3;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        .floating {
+            animation: floating 8s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-primary text-text font-sans min-h-screen overflow-x-hidden relative">
+    <!-- Background elements -->
+    <div class="fixed inset-0 overflow-hidden -z-10">
+        <div class="absolute inset-0 bg-gradient-to-br from-darkpurple/30 to-primary/70"></div>
+        <div id="particles-container" class="absolute inset-0"></div>
+        
+        <div class="parallax-layer" style="transform: translateZ(-20px) scale(1.2);">
+            <div class="absolute top-10 left-10 w-16 h-16 bg-accent rounded-full opacity-10 animate-pulse-slow"></div>
+            <div class="absolute bottom-20 right-20 w-24 h-24 bg-accent2 rounded-full opacity-10 animate-pulse-slow delay-1000"></div>
+            <div class="absolute top-1/4 right-1/4 w-12 h-12 bg-accent rounded-full opacity-10 animate-pulse-slow delay-2000"></div>
+            <div class="absolute bottom-1/3 left-1/3 w-20 h-20 bg-accent2 rounded-full opacity-10 animate-pulse-slow delay-3000"></div>
+        </div>
+        
+        <div class="parallax-layer" style="transform: translateZ(-10px) scale(1.1);">
+            <div class="absolute top-32 right-1/3 w-8 h-8 bg-accent2 rounded-full opacity-20 animate-spin-slow"></div>
+            <div class="absolute bottom-32 left-1/3 w-12 h-12 bg-accent rounded-full opacity-20 animate-spin-slow"></div>
+        </div>
+    </div>
+
+    <!-- Main content -->
+    <div class="relative min-h-screen flex flex-col items-center justify-center p-4 sm:p-8">
+        <!-- Logo and Header -->
+        <div class="mb-8 text-center group">
+            <div class="relative w-32 h-32 mx-auto mb-6">
+                <div class="absolute inset-0 bg-gradient-to-br from-accent to-accent2 rounded-2xl shadow-lg group-hover:rotate-6 transition-transform duration-500"></div>
+                <div class="absolute inset-1 bg-secondary rounded-xl overflow-hidden flex items-center justify-center">
+                    <img src="https://i.imgur.com/5nmqcOu.jpeg" alt="CVA Logo" class="w-28 h-28 object-contain">
+                </div>
+            </div>
+            
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-2 glow-text">
+                <span class="relative">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent to-accent2">𝙲𝚎𝚗𝚘𝚞𝚛𝚒𝚝𝚘𝚜 𝚃𝚊𝚛𝚎𝚏𝚊𝚜</span>
+                    <span class="absolute -right-4 -top-2 text-accent/40 text-sm">PRO</span>
+                </span>
+            </h1>
+            
+            <h2 class="text-xl sm:text-2xl text-text2 font-medium mb-6 relative inline-block">
+                <span class="relative z-10">Sala do Futuro – CMSP Web</span>
+                <span class="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-accent to-accent2/0 rounded-full"></span>
+            </h2>
+            
+            <div class="flex justify-center space-x-2">
+                <span class="px-3 py-1 bg-accent/20 text-accent text-xs rounded-full flex items-center">
+                    <i class="fas fa-shield-alt mr-1"></i> Seguro
+                </span>
+                <span class="px-3 py-1 bg-accent/20 text-accent text-xs rounded-full flex items-center">
+                    <i class="fas fa-bolt mr-1"></i> Rápido
+                </span>
+                <span class="px-3 py-1 bg-accent/20 text-accent text-xs rounded-full flex items-center">
+                    <i class="fas fa-infinity mr-1"></i> Eficiente
+                </span>
+            </div>
+        </div>
+
+        <!-- Main Form -->
+        <div class="w-full max-w-md relative">
+            <div class="absolute -inset-1 bg-gradient-to-r from-accent to-accent2 rounded-xl opacity-75 blur-lg animate-pulse-slow"></div>
+            <div class="relative bg-secondary/80 backdrop-blur-sm rounded-xl p-6 sm:p-8 shadow-2xl neon-border">
+                <form id="Enviar" class="space-y-6">
+                    <div class="space-y-4">
+                        <div>
+                            <label for="ra" class="block text-sm font-medium mb-2 text-text">RA:</label>
+                            <div class="relative">
+                                <input type="text" id="ra" required 
+                                    class="w-full px-4 py-3 bg-secondary text-text rounded-lg border border-gray-700 focus:border-accent focus:ring-2 focus:ring-accent/50 transition-all duration-200"
+                                    placeholder="Digite seu RA: Exemplo: 0001103350309Sp">
+                                <div class="absolute right-3 top-3 text-text2">
+                                    <i class="fas fa-id-card"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="senha" class="block text-sm font-medium mb-2 text-text">Senha:</label>
+                            <div class="relative">
+                                <input type="password" id="senha" required 
+                                    class="w-full px-4 py-3 bg-secondary text-text rounded-lg border border-gray-700 focus:border-accent focus:ring-2 focus:ring-accent/50 transition-all duration-200"
+                                    placeholder="Digite sua senha: Exemplo: Az@2029">
+                                <div class="absolute right-3 top-3 flex items-center space-x-2">
+                                    <button type="button" onclick="togglePasswordVisibility()" class="text-text2 hover:text-accent transition-colors">
+                                        <svg id="eye-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                            <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/>
+                                            <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="tempo" class="block text-sm font-medium mb-2 text-text">Tempo por Tarefa:</label>
+                            <select id="tempo" required 
+                                class="w-full px-4 py-3 bg-secondary text-text rounded-lg border border-gray-700 focus:border-accent focus:ring-2 focus:ring-accent/50 transition-all duration-200 appearance-none">
+                                <option value="0">Instantâneo</option>
+                                <option value="30">30 Segundos</option>
+                                <option value="60">01 Minuto</option>
+                                <option value="120" selected>02 Minutos</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" id="submitBtn" class="w-full py-3 px-6 bg-gradient-to-r from-accent to-accent2 text-white font-semibold rounded-lg shadow-md hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300 flex items-center justify-center space-x-2">
+                        <i class="fas fa-rocket"></i>
+                        <span>Fazer Tarefas</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="mt-8 flex items-center justify-center space-x-4">
+            <div class="relative group cursor-pointer">
+                <div class="absolute -inset-0.5 bg-gradient-to-r from-accent to-accent2 rounded-lg blur opacity-75 group-hover:opacity-100 transition duration-200"></div>
+                <button onclick="showInfoPanel()" class="relative px-4 py-2 bg-secondary rounded-lg text-sm font-medium text-text flex items-center space-x-2">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Sobre o CVA</span>
+                </button>
+            </div>
+            
+            <div class="relative group cursor-pointer">
+                <div class="absolute -inset-0.5 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg blur opacity-75 group-hover:opacity-100 transition duration-200"></div>
+                <button onclick="showDonationPanel()" class="relative px-4 py-2 bg-secondary rounded-lg text-sm font-medium text-text flex items-center space-x-2">
+                    <i class="fas fa-heart"></i>
+                    <span>Apoiar</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="mt-12 pt-6 border-t border-gray-800 w-full max-w-xs">
+            <p class="text-center text-xs text-text2">
+                © 2025 Cenouritos Tarefas. Todos os direitos reservados.<br>
+                Desenvolvido com <i class="fas fa-heart text-pink-500"></i> pela comunidade.
+            </p>
+        </div>
+    </div>
+
+    <!-- Progress Modal -->
+    <div id="progressModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="relative w-full max-w-md bg-secondary/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden neon-border">
+            <div class="p-6 sm:p-8 max-h-[70vh] overflow-y-auto">
+                <div class="flex justify-center mb-6">
+                    <lottie-player src="https://assets10.lottiefiles.com/packages/lf20_jbrw3zcy.json" background="transparent" speed="1" style="width: 120px; height: 120px;" loop autoplay></lottie-player>
+                </div>
+                
+                <h2 class="text-2xl font-bold text-center mb-6 bg-gradient-to-r from-accent to-accent2 text-transparent bg-clip-text">
+                    Processando Atividades
+                </h2>
+                
+                <div class="space-y-4 mb-6">
+                    <div>
+                        <p class="text-sm font-medium text-text2 mb-1">Tarefa atual:</p>
+                        <p class="text-text font-semibold truncate" id="currentTask">Nenhuma</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <p class="text-sm font-medium text-text2 mb-1">Progresso:</p>
+                            <p class="text-text font-semibold">
+                                <span id="taskProgress">0</span> de <span id="totalTasks">0</span>
+                            </p>
+                        </div>
+                        
+                        <div>
+                            <p class="text-sm font-medium text-text2 mb-1">Tempo restante:</p>
+                            <p class="text-accent font-mono font-semibold" id="timeRemaining">0:00</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <div class="h-2 w-full bg-gray-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-accent to-accent2 transition-all duration-300" id="progressBar" style="width: 0%"></div>
+                    </div>
+                </div>
+                
+                <button id="closeModal" class="w-full py-2 px-4 bg-red-500/20 text-red-400 font-medium rounded-lg hover:bg-red-500/30 transition-all duration-200 flex items-center justify-center space-x-2">
+                    <i class="fas fa-times"></i>
+                    <span>Cancelar Processo</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Panel -->
+    <div id="infoPanel" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm transition-opacity duration-300">
+        <div class="relative w-full max-w-2xl bg-secondary/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden neon-border">
+            <div class="absolute top-4 right-4">
+                <button onclick="hideInfoPanel()" class="p-2 text-text2 hover:text-text rounded-full transition-colors duration-200">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="p-6 sm:p-8 max-h-[80vh] overflow-y-auto">
+                <h2 class="text-2xl font-bold text-center mb-6 bg-gradient-to-r from-accent to-accent2 text-transparent bg-clip-text">
+                    Sobre o Sistema CVA
+                </h2>
+                
+                <div class="space-y-4 text-text2">
+                    <p>
+                        O <span class="text-accent font-medium">Centro Virtual de Aprendizado</span> é uma plataforma educacional desenvolvida pelo CMSP que oferece diversos recursos para auxiliar no processo de ensino e aprendizagem.
+                    </p>
+                    
+                    <p>
+                        O <span class="text-accent font-medium">Cenouritos Tarefas</span> é uma ferramenta não-oficial que automatiza processos tediosos, permitindo que você se concentre no que realmente importa: seu aprendizado.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+                        <div class="p-4 bg-secondary rounded-lg border border-gray-800">
+                            <div class="flex items-center mb-3">
+                                <div class="w-10 h-10 rounded-lg bg-accent/20 flex items-center justify-center text-accent mr-3">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <h3 class="font-semibold text-text">Economize Tempo</h3>
+                            </div>
+                            <p class="text-xs text-text2">
+                                Automatize tarefas repetitivas e tenha mais tempo para estudar os conteúdos que realmente importam.
+                            </p>
+                        </div>
+                        
+                        <div class="p-4 bg-secondary rounded-lg border border-gray-800">
+                            <div class="flex items-center mb-3">
+                                <div class="w-10 h-10 rounded-lg bg-accent/20 flex items-center justify-center text-accent mr-3">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <h3 class="font-semibold text-text">Segurança</h3>
+                            </div>
+                            <p class="text-xs text-text2">
+                                Tudo acontece diretamente em seu navegador, sem armazenamento de dados sensíveis.
+                            </p>
+                        </div>
+                        
+                        <div class="p-4 bg-secondary rounded-lg border border-gray-800">
+                            <div class="flex items-center mb-3">
+                                <div class="w-10 h-10 rounded-lg bg-accent/20 flex items-center justify-center text-accent mr-3">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <h3 class="font-semibold text-text">Eficiência</h3>
+                            </div>
+                            <p class="text-xs text-text2">
+                                Processos otimizados para realizar suas tarefas da forma mais rápida possível.
+                            </p>
+                        </div>
+                        
+                        <div class="p-4 bg-secondary rounded-lg border border-gray-800">
+                            <div class="flex items-center mb-3">
+                                <div class="w-10 h-10 rounded-lg bg-accent/20 flex items-center justify-center text-accent mr-3">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                                <h3 class="font-semibold text-text">Multiplataforma</h3>
+                            </div>
+                            <p class="text-xs text-text2">
+                                Funciona em qualquer dispositivo: computadores, tablets e smartphones.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-8 pt-6 border-t border-gray-800">
+                    <p class="text-xs text-center text-text2">
+                        Esta ferramenta é desenvolvida independentemente e não possui qualquer vínculo oficial com o CMSP.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Donation Panel -->
+    <div id="donationPanel" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm transition-opacity duration-300">
+        <div class="relative w-full max-w-md bg-secondary/90 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden neon-border">
+            <div class="absolute top-4 right-4">
+                <button onclick="hideDonationPanel()" class="p-2 text-text2 hover:text-text rounded-full transition-colors duration-200">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="p-6 sm:p-8 text-center">
+                <div class="flex justify-center mb-6">
+                    <lottie-player src="https://assets5.lottiefiles.com/packages/lf20_2cwDXD.json" background="transparent" speed="1" style="width: 120px; height: 120px;" loop autoplay></lottie-player>
+                </div>
+                
+                <h2 class="text-2xl font-bold mb-4 bg-gradient-to-r from-purple-500 to-pink-500 text-transparent bg-clip-text">
+                    Apoie este Projeto!
+                </h2>
+                
+                <p class="text-text2 mb-4">
+                    Ajude a manter nosso sistema gratuito, rápido e estável para todos os usuários. Toda ajuda é bem-vinda!
+                </p>
+                
+                <p class="text-text2 mb-6">
+                    Com sua doação, conseguimos manter o projeto online e atualizado constantemente.
+                </p>
+                
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <a href="https://discord.gg/48Wa95KfPr" target="_blank" class="px-4 py-3 bg-gradient-to-r from-blue-500 to-indigo-600 text-white rounded-lg font-medium hover:shadow-lg transition-all duration-300 flex items-center justify-center space-x-2">
+                        <i class="fab fa-discord"></i>
+                        <span>Discord</span>
+                    </a>
+                    
+                    <button onclick="fazerDoacao()" class="px-4 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg font-medium hover:shadow-lg transition-all duration-300 flex items-center justify-center space-x-2">
+                        <i class="fas fa-hand-holding-heart"></i>
+                        <span>Doar</span>
+                    </button>
+                </div>
+                
+                <p class="text-xs text-text2">
+                    Todo valor arrecadado é reinvestido no desenvolvimento e manutenção da plataforma.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="fixed top-4 right-4 z-50 hidden">
+        <div class="px-6 py-4 bg-secondary/90 backdrop-blur-sm rounded-xl shadow-lg border-l-4 border-accent max-w-xs sm:max-w-sm transform transition-all duration-300 translate-x-0">
+            <div class="flex items-start">
+                <div class="flex-shrink-0 mt-0.5">
+                    <i id="notification-icon" class="fas fa-info-circle"></i>
+                </div>
+                <div class="ml-3">
+                    <h3 id="notification-title" class="font-semibold text-text"></h3>
+                    <p id="notification-message" class="text-sm text-text2"></p>
+                </div>
+                <button onclick="hideNotification()" class="ml-4 text-text2 hover:text-text transition-colors duration-200">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dynamic particles
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            const particleCount = Math.floor(window.innerWidth / 10);
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random size between 1px and 3px
+                const size = Math.random() * 2 + 1;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Random animation
+                const duration = Math.random() * 20 + 10;
+                const delay = Math.random() * 5;
+                particle.style.animation = `floating ${duration}s ease-in-out ${delay}s infinite`;
+                
+                container.appendChild(particle);
+            }
+        }
+        
+        // Notification system
+        function showNotification(title, message, type = 'info') {
+            const notification = document.getElementById('notification');
+            const icon = document.getElementById('notification-icon');
+            const notifTitle = document.getElementById('notification-title');
+            const notifMessage = document.getElementById('notification-message');
+            
+            // Set notification style based on type
+            let borderColor = '#6a5acd';
+            let iconClass = 'fas fa-info-circle text-accent';
+            
+            switch(type) {
+                case 'success':
+                    borderColor = '#44ff44';
+                    iconClass = 'fas fa-check-circle';
+                    break;
+                case 'error':
+                    borderColor = '#ff4444';
+                    iconClass = 'fas fa-times-circle';
+                    break;
+                case 'warning':
+                    borderColor = '#ffcc00';
+                    iconClass = 'fas fa-exclamation-circle';
+                    break;
+            }
+            
+            notification.style.borderLeftColor = borderColor;
+            icon.className = iconClass + ' ' + type;
+            notifTitle.textContent = title;
+            notifMessage.textContent = message;
+            
+            notification.classList.remove('hidden');
+            
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                if (!notification.classList.contains('hidden')) {
+                    hideNotification();
+                }
+            }, 5000);
+        }
+        
+        function hideNotification() {
+            const notification = document.getElementById('notification');
+            notification.classList.add('hidden');
+        }
+        
+        // Panel controls
+        function showDonationPanel() {
+            document.getElementById('donationPanel').classList.remove('hidden');
+        }
+        
+        function hideDonationPanel() {
+            document.getElementById('donationPanel').classList.add('hidden');
+        }
+        
+        function showInfoPanel() {
+            document.getElementById('infoPanel').classList.remove('hidden');
+        }
+        
+        function hideInfoPanel() {
+            document.getElementById('infoPanel').classList.add('hidden');
+        }
+        
+        function fazerDoacao() {
+            showNotification('Redirecionando', 'Você será direcionado para nossa página de doações.', 'info');
+            setTimeout(() => {
+                window.open('https://pixgg.com/Ramon', '_blank');
+            }, 1000);
+        }
+        
+        // Toggle password visibility
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('senha');
+            const eyeIcon = document.getElementById('eye-icon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.innerHTML = '<path d="M13.359 11.238C15.06 9.72 16 8 16 8s-3-5.5-8-5.5a7.028 7.028 0 0 0-2.79.588l.77.771A5.944 5.944 0 0 1 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.134 13.134 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755-.165.165-.337.328-.517.486l.708.709z"/><path d="M11.297 9.176a3.5 3.5 0 0 0-4.474-4.474l.823.823a2.5 2.5 0 0 1 2.829 2.829l.822.822zm-2.943 1.299.822.822a3.5 3.5 0 0 1-4.474-4.474l.823.823a2.5 2.5 0 0 0 2.829 2.829z"/><path d="M3.35 5.47c-.18.16-.353.322-.518.487A13.134 13.134 0 0 0 1.172 8l.195.288c.335.48.83 1.12 1.465 1.755C4.121 11.332 5.881 12.5 8 12.5c.716 0 1.39-.133 2.02-.36l.77.772A7.029 7.029 0 0 1 8 13.5C3 13.5 0 8 0 8s.939-1.721 2.641-3.238l.708.709zm10.296 8.884-12-12 .708-.708 12 12-.708.708z"/>';
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.innerHTML = '<path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/><path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/>';
+            }
+        }
+
+        // Create effects when page loads
+        window.addEventListener('load', () => {
+            createParticles();
+            
+            // Add hover effects to buttons
+            const buttons = document.querySelectorAll('button, a[href]');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', () => {
+                    const audio = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-ui-click-warning-1111.mp3');
+                    audio.volume = 0.1;
+                    audio.play();
+                });
+            });
+            
+            // Add floating effect to logo on hover
+            const logoContainer = document.querySelector('.group');
+            logoContainer.addEventListener('mouseenter', () => {
+                const audio = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-magic-mystery-wind-638.mp3');
+                audio.volume = 0.05;
+                audio.play();
+            });
+        });
+        
+        // Form handling (from original code, modified for the new UI)
+        const senhaInput = document.getElementById("senha");
+        const enviarForm = document.getElementById('Enviar');
+        const progressModal = document.getElementById('progressModal');
+        const closeModalBtn = document.getElementById('closeModal');
+        const tempoSelect = document.getElementById('tempo');
+
+        let trava = false;
+        let countdownInterval;
+        let shouldStopExecution = false;
+        let totalTasksFound = 0;
+
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+        });
+
+        document.addEventListener('selectstart', function(e) {
+            e.preventDefault();
+        });
+
+        document.addEventListener('dragstart', function(e) {
+            e.preventDefault();
+        });
+
+        enviarForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (trava) return;
+
+            trava = true;
+            try {
+                await loginRequest();
+            } catch {
+                trava = false;
+            }
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            progressModal.classList.add('hidden');
+            shouldStopExecution = true;
+            clearInterval(countdownInterval);
+            showNotification('Processo interrompido', 'A execução das tarefas foi cancelada pelo usuário.', 'info');
+        });
+
+        async function loginRequest() {
+            const loginData = {
+                user: document.getElementById('ra').value,
+                senha: senhaInput.value
+            };
+
+            const headers = {
+                'Accept': 'application/json',
+                'Ocp-Apim-Subscription-Key': '2b03c1db3884488795f79c37c069381a',
+                'User-Agent': "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36"
+            };
+
+            showNotification('Autenticando', 'Validando suas credenciais no sistema...', 'info');
+            
+            try {
+                const data = await makeRequest(
+                    'https://sedintegracoes.educacao.sp.gov.br/credenciais/api/LoginCompletoToken',
+                    'POST',
+                    headers,
+                    loginData
+                );
+                
+                showNotification('Acesso concedido', 'Credenciais válidas, começando processo...', 'success');
+                await sendRequest(data.token);
+            } catch {
+                showNotification('Erro de login', 'Não foi possível fazer login. Verifique suas credenciais.', 'error');
+                throw new Error('Login failed');
+            }
+        }
+
+        async function sendRequest(token) {
+            try {
+                const data = await makeRequest(
+                    'https://edusp-api.ip.tv/registration/edusp/token',
+                    'POST',
+                    getDefaultHeaders(),
+                    { token }
+                );
+                await fetchUserRooms(data.auth_token);
+            } catch {
+                showNotification('Erro de registro', 'Erro ao registrar token. Tente novamente.', 'error');
+                throw new Error('Registration failed');
+            }
+        }
+
+        async function fetchUserRooms(token) {
+            progressModal.classList.remove('hidden');
+            
+            try {
+                const data = await makeRequest(
+                    'https://edusp-api.ip.tv/room/user?list_all=true&with_cards=true',
+                    'GET',
+                    { ...getDefaultHeaders(), 'x-api-key': token }
+                );
+
+                if (data.rooms && data.rooms.length > 0) {
+                    totalTasksFound = 0;
+                    shouldStopExecution = false;
+
+                    await Promise.all(
+                        data.rooms.map(room => fetchTasks(token, room.name, room.topic))
+                    );
+
+                    if (totalTasksFound === 0) {
+                        showNotification('Nenhuma tarefa encontrada', 'Não há tarefas pendentes para serem executadas no momento.', 'info');
+                    }
+                }
+            } catch {
+                throw new Error('Failed to fetch rooms');
+            } finally {
+                trava = false;
+                progressModal.classList.add('hidden');
+            }
+        }
+
+        async function fetchTasks(token, room, name) {
+            const endpoints = [
+                { label: 'Rascunho', url: `https://edusp-api.ip.tv/tms/task/todo?expired_only=false&filter_expired=true&with_answer=true&is_essay=false&publication_target=${room}&answer_statuses=draft&with_apply_moment=true` },
+                { label: 'Expirada', url: `https://edusp-api.ip.tv/tms/task/todo?expired_only=true&filter_expired=false&with_answer=true&is_essay=false&publication_target=${room}&answer_statuses=pending&with_apply_moment=true` },
+                { label: 'Normal', url: `https://edusp-api.ip.tv/tms/task/todo?expired_only=false&filter_expired=true&with_answer=true&is_essay=false&publication_target=${room}&answer_statuses=pending&with_apply_moment=false` }
+            ];
+
+            const headers = { ...getDefaultHeaders(), 'x-api-key': token };
+
+            try {
+                const results = await Promise.all(
+                    endpoints.map(async ({ label, url }) => {
+                        try {
+                            const data = await makeRequest(url, 'GET', headers);
+                            return { label, data };
+                        } catch {
+                            return null;
+                        }
+                    })
+                );
+                processTaskResults(results, token, room, name);
+            } catch {
+                throw new Error('Failed to fetch tasks');
+            }
+        }
+
+        function getDefaultHeaders() {
+            return {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'x-api-realm': 'edusp',
+                'x-api-platform': 'webclient',
+                'User-Agent': "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
+                'Connection': 'keep-alive',
+                'Sec-Fetch-Site': 'same-origin',
+                'Sec-Fetch-Mode': 'cors',
+                'Sec-Fetch-Dest': 'empty'
+            };
+        }
+
+        async function makeRequest(url, method = 'GET', headers = {}, body = null) {
+            const options = {
+                method,
+                headers: {
+                    'User-Agent': "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
+                    'Content-Type': 'application/json',
+                    ...headers
+                }
+            };
+
+            if (body) {
+                options.body = JSON.stringify(body);
+            }
+
+            const response = await fetch(url, options);
+            if (!response.ok) {
+                throw new Error(`HTTP ${method} ${url} => ${response.status}`);
+            }
+            return response.json();
+        }
+
+        function isRedacao(task) {
+            return task.tags?.some(t => t.toLowerCase().includes('redacao')) ||
+                task.title.toLowerCase().includes('redação');
+        }
+
+        function processTaskResults(results, token, room, name) {
+            results.forEach(result => {
+                if (result && result.data.length > 0 && result.label !== 'Rascunho') {
+                    let filteredData = result.data;
+                    if (result.label === 'Expirada') {
+                        filteredData = filteredData.filter(task => !isRedacao(task));
+                    }
+                    totalTasksFound += filteredData.length;
+                    loadTasks(filteredData, token, room, result.label);
+                }
+            });
+        }
+
+        async function loadTasks(tasks, token, room, tipo) {
+            if (!tasks || tasks.length === 0) {
+                return;
+            }
+
+            const redacaoTasks = tasks.filter(isRedacao);
+            const outrasTasks = tasks.filter(task => !isRedacao(task));
+            const orderedTasks = [...redacaoTasks, ...outrasTasks];
+
+            iniciarModalGlobal(orderedTasks.length);
+            let redacaoLogFeito = false;
+            let completedTasks = 0;
+
+            for (const [index, task] of orderedTasks.entries()) {
+                if (shouldStopExecution) {
+                    break;
+                }
+
+                try {
+                    const taskDetails = await getTaskDetails(task.id, token);
+                    await processTask(task, taskDetails, token, room, index + 1, orderedTasks.length, redacaoLogFeito);
+                    completedTasks++;
+                } catch {
+                    continue;
+                }
+            }
+
+            if (!shouldStopExecution && completedTasks > 0) {
+                progressModal.classList.add('hidden');
+                clearInterval(countdownInterval);
+                showNotification('Tarefas concluídas!', `${completedTasks} tarefas foram feitas com sucesso.`, 'success');
+            }
+        }
+
+        async function getTaskDetails(taskId, token) {
+            const url = `https://edusp-api.ip.tv/tms/task/${taskId}/apply?preview_mode=false`;
+            const headers = { ...getDefaultHeaders(), 'x-api-key': token };
+            const response = await makeRequest(url, 'GET', headers);
+            return processTaskDetails(response);
+        }
+
+        function processTaskDetails(details) {
+            const answersData = {};
+
+            details.questions.forEach(question => {
+                if (question.type === 'info') return;
+
+                const questionId = question.id;
+                let answer = {};
+
+                if (question.type === 'media') {
+                    answer = { status: 'error', message: 'Type=media system require url' };
+                } else if (question.options && typeof question.options === 'object') {
+                    const options = Object.values(question.options);
+                    const correctIndex = Math.floor(Math.random() * options.length);
+
+                    options.forEach((_, i) => {
+                        answer[i] = i === correctIndex;
+                    });
+                }
+
+                answersData[questionId] = {
+                    question_id: questionId,
+                    question_type: question.type,
+                    answer
+                };
+            });
+
+            return answersData;
+        }
+
+        async function processTask(task, answersData, token, room, index, total, redacaoLogFeito) {
+            const taskTitle = task.title;
+            const taskId = task.id;
+
+            if (isRedacao(task)) {
+                if (!redacaoLogFeito) {
+                    redacaoLogFeito = true;
+                }
+                return;
+            }
+
+            if (true) {
+                await submitAnswers(taskId, answersData, token, room, taskTitle, index, total);
+            }
+        }
+
+        async function submitAnswers(taskId, answersData, token, room, taskTitle, index, total) {
+            const draftBody = {
+                status: 'submitted',
+                accessed_on: 'room',
+                executed_on: room,
+                answers: answersData
+            };
+
+            const tempoSelecionado = parseInt(tempoSelect.value);
+            atualizarModalGlobal(taskTitle, tempoSelecionado, index, total);
+
+            if (tempoSelecionado > 0) {
+                await delay(tempoSelecionado * 1000);
+            }
+
+            try {
+                const response = await makeRequest(
+                    `https://edusp-api.ip.tv/tms/task/${taskId}/answer`,
+                    'POST',
+                    { 'x-api-key': token },
+                    draftBody
+                );
+
+                const newTaskId = response.id;
+                await fetchAndUpdateCorrectAnswers(taskId, newTaskId, token, taskTitle);
+            } catch {
+                throw new Error('Failed to submit answers');
+            }
+        }
+
+        async function fetchAndUpdateCorrectAnswers(taskId, answerId, token, taskTitle) {
+            try {
+                const url = `https://edusp-api.ip.tv/tms/task/${taskId}/answer/${answerId}?with_task=true&with_genre=true&with_questions=true&with_assessed_skills=true`;
+                const respostasAnteriores = await makeRequest(url, 'GET', { 'x-api-key': token });
+                await putAnswer(respostasAnteriores, taskId, answerId, token, taskTitle);
+            } catch {
+                throw new Error('Failed to update answers');
+            }
+        }
+
+        async function putAnswer(respostasAnteriores, taskId, answerId, token, taskTitle) {
+            try {
+                const url = `https://edusp-api.ip.tv/tms/task/${taskId}/answer/${answerId}`;
+                const novasRespostasPayload = transformJson(respostasAnteriores);
+                await makeRequest(url, 'PUT', { 'x-api-key': token }, novasRespostasPayload);
+            } catch {
+                throw new Error('Failed to put answer');
+            }
+        }
+
+        function transformJson(jsonOriginal) {
+            if (!jsonOriginal?.task?.questions) {
+                throw new Error("Invalid data structure");
+            }
+
+            const novoJson = {
+                accessed_on: jsonOriginal.accessed_on,
+                executed_on: jsonOriginal.executed_on,
+                answers: {}
+            };
+
+            for (const questionId in jsonOriginal.answers) {
+                const questionData = jsonOriginal.answers[questionId];
+                const taskQuestion = jsonOriginal.task.questions.find(q => q.id === parseInt(questionId));
+
+                if (!taskQuestion) continue;
+
+                try {
+                    const answerPayload = createAnswerPayload(taskQuestion);
+                    if (answerPayload) {
+                        novoJson.answers[questionId] = answerPayload;
+                    }
+                } catch {
+                    continue;
+                }
+            }
+
+            return novoJson;
+        }
+
+        function createAnswerPayload(taskQuestion) {
+            const answerPayload = {
+                question_id: taskQuestion.id,
+                question_type: taskQuestion.type,
+                answer: null
+            };
+
+            switch (taskQuestion.type) {
+                case "order-sentences":
+                    if (taskQuestion.options?.sentences?.length) {
+                        answerPayload.answer = taskQuestion.options.sentences.map(s => s.value);
+                    }
+                    break;
+                case "fill-words":
+                    if (taskQuestion.options?.phrase?.length) {
+                        answerPayload.answer = taskQuestion.options.phrase
+                            .map((item, index) => index % 2 !== 0 ? item.value : null)
+                            .filter(Boolean);
+                    }
+                    break;
+                case "text_ai":
+                    answerPayload.answer = { "0": removeTags(taskQuestion.comment || '') };
+                    break;
+                case "fill-letters":
+                    if (taskQuestion.options?.answer !== undefined) {
+                        answerPayload.answer = taskQuestion.options.answer;
+                    }
+                    break;
+                case "cloud":
+                    if (taskQuestion.options?.ids?.length) {
+                        answerPayload.answer = taskQuestion.options.ids;
+                    }
+                    break;
+                default:
+                    if (taskQuestion.options && typeof taskQuestion.options === 'object') {
+                        answerPayload.answer = Object.fromEntries(
+                            Object.entries(taskQuestion.options).map(([id, opt]) => [
+                                id,
+                                opt?.answer !== undefined ? opt.answer : false
+                            ])
+                        );
+                    }
+                    break;
+            }
+
+            return answerPayload;
+        }
+
+        function removeTags(htmlString) {
+            return htmlString.replace(/<[^>]*>?/gm, '');
+        }
+
+        function delay(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        function iniciarModalGlobal(totalTasks) {
+            document.getElementById('totalTasks').textContent = totalTasks;
+            document.getElementById('taskProgress').textContent = '0';
+            document.getElementById('progressBar').style.width = '0%';
+            shouldStopExecution = false;
+            progressModal.classList.remove('hidden');
+        }
+
+        function atualizarModalGlobal(taskTitle, secondsRemaining, currentIndex, totalTasks) {
+            document.getElementById('currentTask').textContent = taskTitle;
+            document.getElementById('taskProgress').textContent = currentIndex;
+            document.getElementById('progressBar').style.width = '100%';
+
+            clearInterval(countdownInterval);
+            if (secondsRemaining > 0) {
+                startCountdown(secondsRemaining);
+            } else {
+                document.getElementById('timeRemaining').textContent = 'Instantâneo';
+                document.getElementById('progressBar').style.width = '0%';
+            }
+        }
+
+        function startCountdown(seconds) {
+            let remaining = seconds;
+            updateTimeDisplay(remaining);
+            document.getElementById('progressBar').style.width = '100%';
+
+            countdownInterval = setInterval(() => {
+                remaining--;
+                updateTimeDisplay(remaining);
+
+                const percentageRemaining = (remaining / seconds) * 100;
+                document.getElementById('progressBar').style.width = `${percentageRemaining}%`;
+
+                if (remaining <= 0) {
+                    clearInterval(countdownInterval);
+                    document.getElementById('progressBar').style.width = '0%';
+                }
+            }, 1000);
+        }
+
+        function updateTimeDisplay(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            document.getElementById('timeRemaining').textContent = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+    </script>
+ </body>
+</html>
